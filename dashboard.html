@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Server Monitor Dashboard</title>
+    <meta charset="utf-8" />
+</head>
+
+<body style="margin:0; background: #070a12; color:#9bffdb; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">
+
+<h2 style="text-align:center; padding:12px; letter-spacing:0.5px;">
+LIVE SERVER CONSOLE
+</h2>
+<h3 style="text-align:center; margin-top:-10px;">
+<span style="color:#ffffff;">Full Name:</span> John Lester Untalan •
+<span style="color:#00ffd5;">ID:</span> 24-0089 •
+<span style="color:#00ffd5;">Section:</span> IT203
+</h3>
+
+<canvas id="dashCanvas" width="760" height="320"
+style="display:block; margin:18px auto; background: radial-gradient(circle at 50% 40%, #0f1b2d 0%, #05070c 70%); border:2px solid #2ee6a6; box-shadow:0 0 30px rgba(46,230,166,0.35);">
+</canvas>
+
+<script>
+    const canvas = document.getElementById('dashCanvas');
+    const ctx = canvas.getContext('2d');
+
+
+
+    // Unique grid + telemetry motif (overhauled coordinates + palette)
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.globalAlpha = 0.95;
+    ctx.lineWidth = 2;
+
+    
+    // Corner frame
+    ctx.strokeStyle = '#ff2bd6';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(26, 22, canvas.width - 52, canvas.height - 44);
+
+    ctx.globalAlpha = 1;
+
+    // Central beacon
+    ctx.fillStyle = '#00ff66';
+    ctx.shadowBlur = 20;
+    ctx.shadowColor = '#00ff66';
+    ctx.beginPath();
+    ctx.arc(350, 175, 40, 0, Math.PI * 2);
+    ctx.fill();
+
+    
+    ctx.shadowBlur = 0;
+    ctx.beginPath();
+    ctx.moveTo(80, 175);
+    ctx.lineTo(620, 175);
+    ctx.strokeStyle = '#00ccff';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 14px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+   
+    ctx.fillText('STATUS OK', 350, 275);
+
+</script>
+
+
+
+<section style="max-width:920px; margin:0 auto; padding:14px 18px; color:#bfffe8; background:#08101f; border:1px solid rgba(46,230,166,0.35); border-radius:12px;">
+  <h3 style="margin:0 0 10px; font-size:16px; color:#00ffd5;">Verification Output</h3>
+  <div style="font-size:12.5px; line-height:1.3;">
+    <strong style="color:#ffffff;">Captured Text:</strong>
+  </div>
+  <pre style="margin:10px 0 0; white-space:pre-wrap; word-break:break-word; font-size:12px;">Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+Network tick recorded!
+[2026-06-23T12:40:11.829Z] tracking tick 1/3
+[2026-06-23T12:40:13.835Z] tracking tick 2/3
+[2026-06-23T12:40:15.846Z] tracking tick 3/3
+[2026-06-23T12:41:16.157Z] tracking tick 1/3
+[2026-06-23T12:41:18.169Z] tracking tick 2/3
+[2026-06-23T12:41:20.169Z] tracking tick 3/3
+[2026-06-23T12:42:02.431Z] tracking tick 1/3
+[2026-06-23T12:42:04.443Z] tracking tick 2/3
+[2026-06-23T12:42:06.446Z] tracking tick 3/3
+[2026-06-23T12:44:33.629Z] tracking tick 1/3
+[2026-06-23T12:44:35.638Z] tracking tick 2/3
+[2026-06-23T12:44:37.652Z] tracking tick 3/3
+[2026-06-23T12:45:29.740Z] tracking tick 1/3
+[2026-06-23T12:45:31.751Z] tracking tick 2/3
+[2026-06-23T12:45:33.760Z] tracking tick 3/3
+[2026-06-23T12:46:06.341Z] tracking tick 1/3
+[2026-06-23T12:46:08.356Z] tracking tick 2/3
+[2026-06-23T12:46:10.357Z] tracking tick 3/3
+[2026-06-23T12:47:03.400Z] tracking tick 1/3
+[2026-06-23T12:47:05.412Z] tracking tick 2/3
+[2026-06-23T12:47:07.416Z] tracking tick 3/3
+[2026-06-23T12:47:48.962Z] tracking tick 1/3
+[2026-06-23T12:47:50.969Z] tracking tick 2/3
+[2026-06-23T12:47:52.972Z] tracking tick 3/3
+</pre>
+</section>
+</body>
+</html>
